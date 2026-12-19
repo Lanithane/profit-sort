@@ -2,7 +2,7 @@
 ## Title: Profit Sort |cff33ff99(TSM/Auctionator)|r
 ## Notes: Sortable profit columns in the profession recipe list (Auctionator and TSM profit, cost, margin, sell rate, sold per day), last-scan info, an Auctionator/TSM price toggle, and a crafting shopping list (buy or craft each reagent, send the buy list to Auctionator).
 ## Author: Nathaniel
-## Version: 2.0.0
+## Version: 2.0.1
 ## X-Category: Professions
 ## X-Website: https://github.com/Lanithane/profit-sort
 ## X-License: MIT

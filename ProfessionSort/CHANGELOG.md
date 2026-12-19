@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1 (2026-12-19)
+- The shopping list's options menu (gear button) has a checkbox for "Keep
+  profession window open at AH/vendor". `/psort window keepopen` still works.
+
 ## 2.0.0 (2026-12-19)
 
 A rewrite of the code's structure for a public release. Saved settings, the

@@ -513,6 +513,13 @@ ns.Events.On("PLAYER_REGEN_ENABLED", "window", function()
   Window.Apply()
 end)
 
+-- Keep-open setting (also a checkbox in the shopping list's options menu).
+function Window.KeepOpen() return db().keepWindowOpen and true or false end
+function Window.SetKeepOpen(on)
+  db().keepWindowOpen = on and true or false
+  if pf then syncManaged() end
+end
+
 ------------------------------------------------------------------------
 -- Slash: /psort window ... (also /pswindow)
 ------------------------------------------------------------------------
@@ -559,8 +566,7 @@ function ns.WindowSlash(msg)
       ns.Print("Open a profession first.")
     end
   elseif cmd == "keepopen" then
-    d.keepWindowOpen = onOff(arg, d.keepWindowOpen)
-    if pf then syncManaged() end
+    Window.SetKeepOpen(onOff(arg, d.keepWindowOpen))
     ns.Print("Keep profession window open with AH/vendor: " .. (d.keepWindowOpen and "on" or "off"))
   elseif cmd == "compact" then
     ns.Print("The Compact view was replaced by the Scale button in the profession window's title bar.")

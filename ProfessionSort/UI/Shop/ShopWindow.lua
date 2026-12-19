@@ -814,7 +814,7 @@ end
 
 local function buildFallbackMenu(owner)
   local m = CreateFrame("Frame", nil, frame)
-  m:SetSize(220, 68)
+  m:SetSize(260, 92)
   m:SetFrameStrata("DIALOG")
   m:EnableMouse(true)
   local bg = m:CreateTexture(nil, "BACKGROUND")
@@ -834,6 +834,8 @@ local function buildFallbackMenu(owner)
   end
   m.checks = {
     check("Open with auction house", -6, function() return charDB().openWithAH end, function(v) charDB().openWithAH = v end),
+    check("Keep profession window open at AH/vendor", -30, function() return root.Window.KeepOpen() end,
+      function(v) root.Window.SetKeepOpen(v) end),
   }
   local clear = smallButton(m, "Clear list", 90)
   clear:SetPoint("BOTTOMLEFT", 10, 8)
@@ -855,6 +857,9 @@ showMenu = function(owner)
       root:CreateCheckbox("Open with auction house",
         function() return charDB().openWithAH end,
         function() charDB().openWithAH = not charDB().openWithAH end)
+      root:CreateCheckbox("Keep profession window open at AH/vendor",
+        function() return root.Window.KeepOpen() end,
+        function() root.Window.SetKeepOpen(not root.Window.KeepOpen()) end)
       root:CreateDivider()
       root:CreateButton("Clear list", function() confirmClear() end)
     end)
@@ -1026,7 +1031,7 @@ local function build()
   gear:SetNormalTexture("Interface\\Buttons\\UI-OptionsButton")
   gear:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
   gear:SetScript("OnClick", function(self) showMenu(self) end)
-  simpleTooltip(gear, "Options", "Open with auction house, clear the list.")
+  simpleTooltip(gear, "Options", "Open with auction house, keep the profession window open at the AH or a vendor, clear the list.")
   p.gear = gear
 
   -- Footer
