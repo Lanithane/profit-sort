@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.0 (2026-12-19)
+- The addon folder is now `profit-sort` (was `ProfessionSort`), the name of the
+  download. Saved settings live in `WTF/.../SavedVariables/profit-sort.lua`.
+  Upgrading by hand: see "Upgrading from a version before 2.1.0" in the README.
+
 ## 2.0.1 (2026-12-19)
 - The shopping list's options menu (gear button) has a checkbox for "Keep
   profession window open at AH/vendor". `/psort window keepopen` still works.

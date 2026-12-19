@@ -4,8 +4,10 @@
 -- ordered list of migrations keyed by db.schema. Domain code can trust what
 -- it reads from ns.db after Load().
 --
--- The folder name (ProfessionSort) and these variable names must never
--- change: WoW loads SavedVariables by addon folder and variable name.
+-- WoW stores saved variables in WTF/.../SavedVariables/<folder name>.lua.
+-- The folder was renamed ProfessionSort -> profit-sort in 2.1.0 (the WTF
+-- files were copied to the new name). The variable names inside stay
+-- ProfessionSortDB / ProfessionSortCharDB: renaming them would lose data.
 local ADDON, ns = ...
 
 local SV = {}
