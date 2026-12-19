@@ -1,15 +1,15 @@
 # Profit Sort (TSM/Auctionator)
 
-## [⬇ Download ProfitSort.zip](https://github.com/Lanithane/profit-sort/raw/main/ProfitSort.zip)
+## [⬇ Download profit-sort.zip](https://github.com/Lanithane/profit-sort/raw/main/profit-sort.zip)
 
 **Install:**
-1. Download the zip above and unzip it. You get one folder named `ProfessionSort`
-   (keep that name: the addon's saved settings are stored under it).
-2. Move that folder into `World of Warcraft/_forever_/Interface/AddOns/`.
+1. Download the zip above and unzip it. You get one folder named `profit-sort`.
+2. Move that folder into `World of Warcraft/_forever_/Interface/AddOns/`
+   (keep the name `profit-sort`).
 3. Restart the game (or `/reload`) and make sure **Profit Sort** is enabled in the AddOns list.
 
-Optional but recommended: [Auctionator](https://www.curseforge.com/wow/addons/auctionator)
-and/or [TradeSkillMaster](https://tradeskillmaster.com/) for auction prices.
+Updating from a version that used a `ProfessionSort` folder? See
+[Upgrading](#upgrading-from-a-version-before-210) to keep your settings.
 
 ---
 
@@ -49,14 +49,24 @@ depends on how long you post for.
 
 ## Install
 
-1. Download [ProfitSort.zip](https://github.com/Lanithane/profit-sort/raw/main/ProfitSort.zip)
-   (or clone this repository and use its `ProfessionSort` folder).
-2. Put the folder in `World of Warcraft/_forever_/Interface/AddOns/` and make
-   sure it is named **`ProfessionSort`**. The name matters: your saved
-   settings are stored under it.
+1. Download [profit-sort.zip](https://github.com/Lanithane/profit-sort/raw/main/profit-sort.zip) and unzip it. It contains one folder,
+   **`profit-sort`**. (From a clone of the repository, copy the `src` folder
+   and rename it to `profit-sort`.)
+2. Put the `profit-sort` folder in `World of Warcraft/_forever_/Interface/AddOns/`.
+   WoW only loads it under that name.
 3. Optional but recommended: [Auctionator](https://www.curseforge.com/wow/addons/auctionator)
    and/or [TradeSkillMaster](https://tradeskillmaster.com/). Without either,
    only vendor prices are known.
+
+### Upgrading from a version before 2.1.0
+
+Older versions lived in a folder named `ProfessionSort`. To keep your
+settings and shopping list, quit WoW, then in
+`World of Warcraft/_forever_/WTF/Account/<account>/` copy
+`SavedVariables/ProfessionSort.lua` to `SavedVariables/profit-sort.lua`, and
+for each character copy `<realm>/<character>/SavedVariables/ProfessionSort.lua`
+to `profit-sort.lua` in the same folder. Then delete the old
+`AddOns/ProfessionSort` folder.
 
 ## Commands
 
@@ -95,8 +105,7 @@ Auctionator and TSM versions.
 
 ## For developers
 
-The code is organised in layers, loaded in this order by `ProfessionSort/ProfessionSort.toc`. All source is in
-the [`ProfessionSort/`](ProfessionSort) folder; `ProfitSort.zip` is the same folder, zipped:
+The code is organised in layers, loaded in this order by `src/profit-sort.toc` (the source lives in [`src/`](src)):
 
 | Layer | Folder | Role |
 | --- | --- | --- |
@@ -123,7 +132,7 @@ Rules the code follows:
 
 To check for taint after a change: `/console taintLog 1`, `/reload`, use the
 profession window (also at the auction house with "keep open" on), log out,
-then look for `ProfessionSort` in `Logs/taint.log`.
+then look for `profit-sort` in `Logs/taint.log`.
 
 ## License
 
