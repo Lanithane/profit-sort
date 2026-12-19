@@ -1,9 +1,10 @@
 # Profit Sort (TSM/Auctionator)
 
-## [⬇ Download ProfessionSort.zip](https://github.com/Lanithane/profit-sort/raw/main/ProfessionSort.zip)
+## [⬇ Download ProfitSort.zip](https://github.com/Lanithane/profit-sort/raw/main/ProfitSort.zip)
 
 **Install:**
-1. Download the zip above and unzip it. You get one folder named `ProfessionSort`.
+1. Download the zip above and unzip it. You get one folder named `ProfessionSort`
+   (keep that name: the addon's saved settings are stored under it).
 2. Move that folder into `World of Warcraft/_forever_/Interface/AddOns/`.
 3. Restart the game (or `/reload`) and make sure **Profit Sort** is enabled in the AddOns list.
 
@@ -48,7 +49,7 @@ depends on how long you post for.
 
 ## Install
 
-1. Download [ProfessionSort.zip](https://github.com/Lanithane/profit-sort/raw/main/ProfessionSort.zip)
+1. Download [ProfitSort.zip](https://github.com/Lanithane/profit-sort/raw/main/ProfitSort.zip)
    (or clone this repository and use its `ProfessionSort` folder).
 2. Put the folder in `World of Warcraft/_forever_/Interface/AddOns/` and make
    sure it is named **`ProfessionSort`**. The name matters: your saved
@@ -95,7 +96,7 @@ Auctionator and TSM versions.
 ## For developers
 
 The code is organised in layers, loaded in this order by `ProfessionSort/ProfessionSort.toc`. All source is in
-the [`ProfessionSort/`](ProfessionSort) folder; `ProfessionSort.zip` is the same folder, zipped:
+the [`ProfessionSort/`](ProfessionSort) folder; `ProfitSort.zip` is the same folder, zipped:
 
 | Layer | Folder | Role |
 | --- | --- | --- |
