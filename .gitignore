@@ -1,0 +1,15 @@
+# Personal data: never publish
+Import.lua
+WTF/
+*.rtf
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+*.bak
+*.swp
+
+# Local test files and backups
+harness*.lua
+backup*/
+_to_delete/

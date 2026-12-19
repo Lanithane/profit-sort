@@ -1,0 +1,64 @@
+## Interface: 16001
+## Title: Profit Sort |cff33ff99(TSM/Auctionator)|r
+## Notes: Sortable profit columns in the profession recipe list (Auctionator and TSM profit, cost, margin, sell rate, sold per day), last-scan info, an Auctionator/TSM price toggle, and a crafting shopping list (buy or craft each reagent, send the buy list to Auctionator).
+## Author: Nathaniel
+## Version: 2.0.0
+## X-Category: Professions
+## X-Website: https://github.com/Lanithane/profit-sort
+## X-License: MIT
+## OptionalDeps: Auctionator, TradeSkillMaster
+## SavedVariables: ProfessionSortDB
+## SavedVariablesPerCharacter: ProfessionSortCharDB
+
+# Kernel: no game-specific knowledge
+Kernel\Namespace.lua
+Kernel\Errors.lua
+Kernel\Events.lua
+Kernel\Scheduler.lua
+Kernel\Format.lua
+Kernel\GameData.lua
+Kernel\TextWindow.lua
+
+# Adapters: the only files that call WoW, Auctionator or TSM directly
+Adapters\TSM.lua
+Adapters\Auctionator.lua
+Adapters\Blizzard\Tooltips.lua
+Adapters\Blizzard\TradeSkill.lua
+Adapters\Blizzard\Items.lua
+Adapters\Blizzard\Merchant.lua
+
+# Saved data (schema + migrations)
+Application\SavedVariables.lua
+
+# Domain
+Domain\Recipes\Yield.lua
+Domain\Pricing\PriceService.lua
+Domain\Pricing\Profit.lua
+Domain\Talents\MasterChef.lua
+Domain\Catalog\Filters.lua
+Domain\Catalog\Columns.lua
+Domain\Catalog\ColumnDefinitions.lua
+Domain\Catalog\Sorter.lua
+Domain\Catalog\ViewState.lua
+Domain\Recipes\RecipeBook.lua
+Domain\Shopping\ShoppingList.lua
+
+# Application
+Application\Settings.lua
+Application\Commands.lua
+
+# UI
+UI\ScaleControl.lua
+UI\RecipeList\Provider.lua
+UI\RecipeList\Rows.lua
+UI\RecipeList\Header.lua
+UI\Detail.lua
+UI\FilterMenu.lua
+UI\LevelRange.lua
+UI\Window.lua
+UI\Shop\ShopWindow.lua
+UI\Shop\ProfessionHooks.lua
+UI\Diagnostics.lua
+
+# Startup (last: everything above is defined)
+Application\Bootstrap.lua
