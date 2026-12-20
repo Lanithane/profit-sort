@@ -603,6 +603,10 @@ function refreshTab()
   if tab.checked ~= on then tab:SetChecked(on) end
 end
 
+-- The window's own X (and Esc) hide it without going through the API, so
+-- follow the window itself (2.1.0 left the tab highlighted after closing).
+ns.Events.Listen("SHOP_WINDOW_TOGGLED", "shopping list tab", function() refreshTab() end)
+
 local hooked = false
 function hookPSL()
   if hooked then return end

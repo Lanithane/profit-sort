@@ -85,6 +85,23 @@ local function open(btn)
   popup:Show()
 end
 
+-- Window templates draw their border and title bar art in child frames with
+-- very high frame levels (NineSlice/TitleContainer around 500). A button at
+-- "parent level + a bit" sits underneath that art and is invisible: that is
+-- what hid the 2.0/2.1 Scale button and, earlier, the Compact button. Put
+-- the button above every other child of its window.
+function S.RaiseAboveChrome(btn, parent, extra)
+  local top = parent:GetFrameLevel()
+  for _, c in ipairs({ parent:GetChildren() }) do
+    if c ~= btn and c.GetFrameLevel then
+      local l = c:GetFrameLevel()
+      if l and l > top then top = l end
+    end
+  end
+  local want = math.min(9000, top + 2 + (extra or 0))
+  if btn:GetFrameLevel() < want then btn:SetFrameLevel(want) end
+end
+
 -- getScale() -> current scale; setScale(v) applies and saves it.
 function S.Create(parent, getScale, setScale, what)
   local b = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")

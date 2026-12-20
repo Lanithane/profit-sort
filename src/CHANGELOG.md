@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.1 (2026-12-20)
+- Fixed: the Scale button was invisible. It was drawn underneath the window's
+  border art, which sits at a very high frame level. The same thing most
+  likely hid the old Compact button. The resize grip and the shopping list's
+  buttons are raised above the border art too.
+- Fixed: closing the shopping list with its own X (or Esc) left the shopping
+  list tab on the profession window highlighted.
+
 ## 2.1.0 (2026-12-19)
 - The addon folder is now `profit-sort` (was `ProfessionSort`), the name of the
   download. Saved settings live in `WTF/.../SavedVariables/profit-sort.lua`.

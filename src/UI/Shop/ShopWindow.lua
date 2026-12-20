@@ -977,12 +977,12 @@ local function build()
   local scaleBtn = root.ScaleControl.Create(p, function() return UI.GetScale() end,
     function(v) UI.SetScale(v) end, "shopping list")
   if close then scaleBtn:SetPoint("RIGHT", close, "LEFT", -2, 0) else scaleBtn:SetPoint("TOPRIGHT", -28, -3) end
-  scaleBtn:SetFrameLevel(p:GetFrameLevel() + 5)
   p.scaleButton = scaleBtn
   pcall(p.SetScale, p, UI.GetScale())
 
   -- Resize grip
   local grip = CreateFrame("Button", nil, p)
+  p.grip = grip
   grip:SetSize(16, 16)
   grip:SetPoint("BOTTOMRIGHT", -4, 4)
   grip:SetFrameLevel(p:GetFrameLevel() + 10)
@@ -1105,12 +1105,18 @@ local function build()
 
   p:SetScript("OnShow", function()
     charDB().open = true
+    -- Above the template's border art (see UI/ScaleControl.lua).
+    for _, b in ipairs({ p.scaleButton, p.gear, p.grip }) do
+      if b then root.ScaleControl.RaiseAboveChrome(b, p) end
+    end
+    root.Events.Send("SHOP_WINDOW_TOGGLED", true)
     applyPosition()
     UI.Refresh()
   end)
   p:SetScript("OnHide", function(self)
     -- OnHide also fires when UIParent hides (Alt-Z); only a real close counts.
     if not self:IsShown() then charDB().open = false end
+    root.Events.Send("SHOP_WINDOW_TOGGLED", false)
     if self.moving or self.sizing then
       self.moving, self.sizing = false, false
       self:StopMovingOrSizing()

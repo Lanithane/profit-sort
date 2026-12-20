@@ -111,6 +111,10 @@ local function applyImpl()
   applying = false
   if grip then grip:SetShown(wide) end
   if edge then edge:SetShown(wide) end
+  -- Keep our buttons above the window's border art (see ScaleControl).
+  for _, b in ipairs({ scaleBtn, grip, edge }) do
+    if b then ns.ScaleControl.RaiseAboveChrome(b, pf) end
+  end
   Window.UpdateHeader()
 end
 
@@ -413,7 +417,7 @@ end
 
 local function createScaleButton()
   scaleBtn = ns.ScaleControl.Create(pf, Window.GetScale, Window.SetScale, "profession window")
-  scaleBtn:SetFrameLevel(pf:GetFrameLevel() + 60)
+  ns.ScaleControl.RaiseAboveChrome(scaleBtn, pf)
   placeScaleButton()
 end
 
