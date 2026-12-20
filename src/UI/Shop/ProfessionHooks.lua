@@ -415,8 +415,19 @@ placeTabImpl = function(reuse)
       tab.selTex:SetAllPoints(tab.icon)
     end
   end
-  local s = pf:GetEffectiveScale() / tab:GetEffectiveScale()
-  tab:SetPoint("TOPLEFT", pf, "TOPRIGHT", (last.l - pr) * s, (last.top - step - pt) * s)
+  -- 2.1.2: anchor straight to the last profession tab (one step below it),
+  -- with its size, so ours lines up at any window scale. The profession tabs
+  -- may not scale with the window, so convert between the two scales.
+  local lf = last.frame
+  local ps = pf:GetEffectiveScale() / tab:GetEffectiveScale()
+  local ls = lf:GetEffectiveScale() / tab:GetEffectiveScale()
+  local w, h = lf:GetWidth(), lf:GetHeight()
+  if w and h and w > 0 and h > 0 then tab:SetSize(w * ls, h * ls) end
+  local ok = pcall(tab.SetPoint, tab, "TOPLEFT", lf, "TOPLEFT", 0, -step * ps)
+  if not ok then
+    tab:ClearAllPoints()
+    tab:SetPoint("TOPLEFT", pf, "TOPRIGHT", (last.l - pr) * ps, (last.top - step - pt) * ps)
+  end
 end
 SL.PlaceTab = placeTab
 

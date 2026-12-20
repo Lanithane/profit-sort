@@ -4,7 +4,7 @@
 --    and a strip on its right edge. Extra width goes to the recipe list (the
 --    details pane slides right), extra height makes the list taller. Saved
 --    and shared by all professions. Right-click the grip for default size.
--- 2. Scale: a "Scale" button in the title bar opens a slider (20%-150%).
+-- 2. Scale: a "Scale" button in the title bar opens a size box (20%-150%).
 -- 3. Stay open (opt-in since 2.0.0): Blizzard's panel manager closes the
 --    profession window when the auction house or a vendor opens. When on, we
 --    take the window out of that manager (Esc still closes it) and park it to
@@ -14,7 +14,7 @@
 -- Every part of the setup is a separate step that is retried on the next
 -- open if it failed (in 1.1.3 one early error meant no grip and no title-bar
 -- button for the rest of the session). The Compact view was removed in 2.0.0
--- (the Scale slider replaces it).
+-- (the Scale button replaces it).
 --
 -- Slash: /psort window (width <n> | height <n> | reset | keepopen | scale | art | info)
 local ADDON, ns = ...
@@ -85,6 +85,8 @@ function Window.SetScale(v)
   applyScale()
   Window.Place()
   Window.Apply()
+  -- The side tabs and our shopping list tab are measured in window units.
+  if ns.ShoppingList and ns.ShoppingList.PlaceTab then ns.ShoppingList.PlaceTab(false) end
 end
 
 ------------------------------------------------------------------------

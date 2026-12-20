@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.2 (2026-12-20)
+- The Scale button opens a small box instead of a slider: type a size from
+  20 to 150 (percent) and press OK or Enter. The slider jumped around because
+  scaling the window moved it under the mouse.
+- The shopping list tab is anchored directly under the last profession tab,
+  so it lines up with them at any window scale.
+
 ## 2.1.1 (2026-12-20)
 - Fixed: the Scale button was invisible. It was drawn underneath the window's
   border art, which sits at a very high frame level. The same thing most

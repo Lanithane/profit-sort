@@ -29,7 +29,9 @@ Built for **WoW Forever** (interface 16001, retail-style profession window).
   and bank are counted. "Search AH" sends the buy list to Auctionator as a
   shopping list.
 - **Window tools.** Resize the profession window (corner grip or right edge),
-  a Scale slider for the profession window and the shopping list, and an optional "stay open at the auction house / vendor" mode.
+  a Scale button (type a size from 20% to 150%) for the profession window
+  and the shopping list, and an optional "stay open at the auction house /
+  vendor" mode.
 
 No profit figure subtracts the 5% auction house cut, because the real cost
 depends on how long you post for.

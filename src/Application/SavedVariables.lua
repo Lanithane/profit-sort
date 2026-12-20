@@ -125,7 +125,7 @@ local function sanitizeAccount(db)
   db.windowExtraW = SV.Num(db.windowExtraW, -2000, 4000, nil)
   db.windowExtraH = SV.Num(db.windowExtraH, -2000, 4000, nil)
   db.compactWindow, db.compactExtraH = nil, nil -- Compact view removed in 2.0.0 (Scale replaces it)
-  -- Scale slider (2.0.0): 20% to 150%.
+  -- Scale (2.0.0): 20% to 150%.
   db.professionScale = SV.Num(db.professionScale, 0.2, 1.5, nil)
   db.shopScale = SV.Num(db.shopScale, 0.2, 1.5, nil)
   db.lastBuild = SV.Int(db.lastBuild, 0, 1e7, nil)

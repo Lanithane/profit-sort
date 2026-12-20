@@ -973,7 +973,7 @@ local function build()
   end))
   p.drag = drag
 
-  -- Scale button (title bar, left of the close button): slider 20%-150%.
+  -- Scale button (title bar, left of the close button): size box 20%-150%.
   local scaleBtn = root.ScaleControl.Create(p, function() return UI.GetScale() end,
     function(v) UI.SetScale(v) end, "shopping list")
   if close then scaleBtn:SetPoint("RIGHT", close, "LEFT", -2, 0) else scaleBtn:SetPoint("TOPRIGHT", -28, -3) end
